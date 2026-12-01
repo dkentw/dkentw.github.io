@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+const formatDate = (date: Date) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(date);
+---
+<BaseLayout title="Kent Stack — AI Engineering Notes" description="Practical, evidence-led writing on AI agents, evaluation, architecture, and software engineering.">
+  <section class="hero">
+    <span class="eyebrow"><span class="status-dot"></span> ENGINEERING JOURNAL</span>
+    <h1>Build thoughtfully.<br /><em>Measure what matters.</em></h1>
+    <p>Clear, practical notes on AI agents, evaluation, and software engineering. Written for engineers who care about how systems behave in the real world.</p>
+    <div class="hero-meta"><span>AI AGENTS</span><span>·</span><span>EVALUATION</span><span>·</span><span>ARCHITECTURE</span></div>
+  </section>
+  <section class="post-list" aria-labelledby="latest-title">
+    <div class="section-head"><h2 id="latest-title">Latest writing</h2><span>{posts.length.toString().padStart(2,'0')} ARTICLES</span></div>
+    {posts.length === 0 && <p class="empty">The first article is being prepared. Check back soon.</p>}
+    {posts.map((post, index) => <a class="post-row" href={`/blog/${post.id}/`}>
+      <div class="post-no">{String(index + 1).padStart(2,'0')}</div>
+      <div class="post-info"><div class="post-tags">{post.data.tags.map(tag => <span>{tag}</span>)}</div><h3>{post.data.title}</h3><p>{post.data.description}</p><time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time></div>
+      <span class="post-arrow" aria-hidden="true">↗</span>
+    </a>)}
+  </section>
+</BaseLayout>
