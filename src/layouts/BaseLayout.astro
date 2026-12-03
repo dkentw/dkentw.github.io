@@ -1,4 +1,5 @@
 ---
+import Analytics from '../components/Analytics.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import '../styles/global.css';
 
@@ -39,6 +40,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       <main><slot /></main>
       <footer class="site-footer"><span>© {new Date().getFullYear()} Kent Stack</span><span>Engineering notes on building reliable AI systems.</span><a href="https://github.com/dkentw" rel="me">GitHub ↗</a></footer>
     </div>
+    <Analytics />
     <ThemeToggle />
     <script>
       // Mermaid is only loaded on pages containing diagrams.
